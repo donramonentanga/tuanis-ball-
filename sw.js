@@ -1,6 +1,6 @@
 // Guarda el juego en el teléfono para que funcione sin internet.
 // Si cambias algún archivo, sube el número de versión para que se actualice.
-const CACHE = 'rompe-ladrillos-v4';
+const CACHE = 'tuanis-ball-v6';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
