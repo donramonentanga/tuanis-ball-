@@ -1,0 +1,16 @@
+{
+  "name": "Rompe Ladrillos",
+  "short_name": "Ladrillos",
+  "description": "Minijuego retro de romper ladrillos con premios y niveles. Ing. Mauricio Araya · mauricioarro@gmail.com",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1c0b10",
+  "theme_color": "#3b0d16",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
