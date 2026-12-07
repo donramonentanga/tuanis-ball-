@@ -71,7 +71,7 @@ footer a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
       <h2 id="ovT">¿Listo?</h2>
       <p id="ovP">Mueve el ratón o desliza el dedo para guiar la pala. Haz clic o toca para lanzar la bola. Atrapa los premios que caen.</p>
       <p class="blink" id="ovC">Clic o toque para empezar</p>
-      <p class="by" id="ovBy">Un juego del Ing. Mauricio Araya</p>
+      <p class="by" id="ovBy">Ing. Mauricio Araya</p>
     </div>
   </div>
 </main>
@@ -87,6 +87,9 @@ footer a{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
 <script>
 {
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+// En celulares: lienzo más alto y pala más arriba, con zona libre abajo para el dedo
+const TOUCH=matchMedia('(pointer: coarse)').matches||('ontouchstart' in window&&navigator.maxTouchPoints>0);
+if(TOUCH){cv.height=1150;cv.style.aspectRatio='900 / 1150'}
 const W=cv.width,H=cv.height;
 const $=id=>document.getElementById(id);
 const ov=$('ov'),ovT=$('ovT'),ovP=$('ovP'),ovC=$('ovC'),snd=$('snd');
@@ -127,7 +130,7 @@ snd.addEventListener('click',()=>{muted=!muted;setSnd();try{localStorage.setItem
 setSnd();
 
 /* ---------- Estado del juego ---------- */
-const paddle={w:120,base:120,h:14,x:W/2,y:H-40};
+const paddle={w:120,base:120,h:14,x:W/2,y:TOUCH?H-250:H-40};
 const R=8;
 let balls=[],bricks=[],drops=[],parts=[],score=0,level=1,lives=3,state='menu',mouseX=W/2,last=0,shake=0;
 let wideT=0,slowT=0;
@@ -284,6 +287,12 @@ function draw(dt){
   ctx.fillStyle=g;ctx.fillRect(-10,-10,W+20,H+20);
   ctx.strokeStyle=dk?'#ffffff0a':'#0000000a';ctx.lineWidth=1;
   for(let y=0;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  if(TOUCH){
+    const zy=paddle.y+40,zh=H-zy-40;
+    ctx.fillStyle=dk?'#ffffff0d':'#0000000a';rr(16,zy,W-32,zh,22);ctx.fill();
+    ctx.fillStyle=dk?'#ffffff40':'#00000038';ctx.font='500 26px '+SYS;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('↔  Desliza el dedo aquí',W/2,zy+zh/2);
+  }
   const sh=dk?'#00000080':'#0000001c';
   for(const b of bricks){
     if(b.hp<=0)continue;
@@ -314,7 +323,7 @@ function draw(dt){
   ctx.shadowBlur=0;
   ctx.font='600 14px '+SYS;ctx.textAlign='left';ctx.textBaseline='alphabetic';
   let ex=16;
-  const tag=(txt,col)=>{ctx.fillStyle=col;ctx.fillText(txt,ex,H-12);ex+=ctx.measureText(txt).width+18};
+  const tag=(txt,col)=>{ctx.fillStyle=col;ctx.fillText(txt,ex,TOUCH?paddle.y+30:H-12);ex+=ctx.measureText(txt).width+18};
   if(wideT>0)tag('Pala ancha '+Math.ceil(wideT)+' s','#34c759');
   if(slowT>0)tag('Bola lenta '+Math.ceil(slowT)+' s','#af52de');
   if(balls.length>1)tag('Bolas: '+balls.length,dk?'#0a84ff':'#007aff');
